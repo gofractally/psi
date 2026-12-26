@@ -32,7 +32,7 @@ Use the same environment variables as above. The first command runs the 29 cases
 "$NODE" tools/test-web.mjs "$SDK" --html ../psi-tests.html --warmup 1 --repeat 5
 ```
 
-The test bundle uses the SDK’s TypeScript compiler, local data fixtures and a small assertion runner. It includes the application modules under test and a simulated plugin. It neither connects to a network nor sends transactions. Browser tests cover amounts, live queries, the model, charts, Markdown and the page. The chart position fixture fixes the tooltip height at zero to match the original simulated DOM.
+The test bundle uses the SDK’s TypeScript compiler, local data fixtures and a small assertion runner. It includes the application modules under test and a simulated plugin. It neither connects to a network nor sends transactions. Browser tests cover amounts, live queries, the model, charts, Markdown and the page. Each test uses an isolated in-memory URL and history with the browser DOM, preserving the user’s Back stack on repeated runs. The chart position fixture fixes the tooltip height at zero to match the original simulated DOM.
 
 Time the compiler separately from execution. The page lists per-suite runtimes and assertion counts for each repetition. Compare runs on the same hardware and browser, using the same test names and inputs. The original Rust integration tests, real Wallet transactions and full-node workflows require a separate environment. These suites are independent of PsiDE’s selector-based **Test UI** button.
 

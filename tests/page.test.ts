@@ -1,6 +1,7 @@
 // The page as it is drawn, from the bytes the plugin's own tests
 // wrote: what it shows of each answer, what a press becomes as a call of the
 // plugin, and when it asks about a later time. The real DOM, with no plugin or network.
+import { navigation } from "./navigation";
 import { suite } from "./spec";
 const { afterEach, describe, expect, it } = suite("page");
 
@@ -21,12 +22,12 @@ const settled = () => new Promise((done) => setTimeout(done, 0));
 /** The page, opened at `place` by `user` at the time 12,350, with the plugin played. */
 const open = async (place = "", user = "alice") => {
     document.body.innerHTML = BODY;
-    window.location.hash = place;
+    const { mounted, location, history } = navigation(document, place);
     // (The document tells of the new place a moment later: before the page is there to hear it.)
     await settled();
     const played = stub(user);
     const clock = { now: 12350, tick: () => undefined as void };
-    const { go, unmount } = mount(document, {
+    const { go, unmount } = mount(mounted, {
         plugin: played.plugin,
         now: () => clock.now,
         every: (_ms, work) => {
@@ -35,6 +36,7 @@ const open = async (place = "", user = "alice") => {
         },
     });
     const page = Object.assign(played, {
+        location, history,
         unmount,
         /** The page's clock says `now`. */
         at: (now: number) => {
@@ -50,7 +52,7 @@ const open = async (place = "", user = "alice") => {
             played.say("pools");
         },
         go: async (to: string) => {
-            window.location.hash = to;
+            location.hash = to;
             await settled();
         },
         /** The dock names a place of the page. */
@@ -913,18 +915,18 @@ describe("the places of the page", () => {
     it("goes to a section by its link without the frame moving, and makes no entry in the tab's history", async () => {
         page = await open();
         page.answered();
-        const entries = window.history.length;
+        const entries = page.history.length;
         expect(took(tab("history"))).toBe(true);
-        expect(window.location.hash).toBe("#history");
+        expect(page.location.hash).toBe("#history");
         expect(text("#view h1")).toEqual(["History"]);
         expect(tab("history").getAttribute("aria-current")).toBe("page");
         // (A link inside a section, and the foot's.)
         expect(took(document.querySelector('#foot a[href="#how"]')!)).toBe(true);
-        expect(window.location.hash).toBe("#how");
+        expect(page.location.hash).toBe("#how");
         expect(document.getElementById("how-auctions")).not.toBeNull();
         expect(took(tab("supply"))).toBe(true);
         expect(text("#view h1")[0]).toContain("Supply");
-        expect(window.history.length).toBe(entries);
+        expect(page.history.length).toBe(entries);
     });
 
     // THE FAULT THIS CATCHES: a press with a key held (a tab of its own, by the browser) taken by the page.
@@ -932,12 +934,12 @@ describe("the places of the page", () => {
         page = await open();
         page.answered();
         for (const held of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) expect(took(tab("history"), held)).toBe(false);
-        expect(window.location.hash).toBe("");
+        expect(page.location.hash).toBe("");
         expect(document.querySelector("table.markets")).not.toBeNull();
         // (The token's own terms page is another page: the browser's to open.)
         await page.go("#terms");
         expect(took(document.querySelector('#view a[href="/token/psi/terms"]')!)).toBe(false);
-        expect(window.location.hash).toBe("#terms");
+        expect(page.location.hash).toBe("#terms");
     });
 
     // THE FAULT THIS CATCHES: the place the dock names (Back, a link from another app) not gone to, or gone to by
@@ -945,17 +947,17 @@ describe("the places of the page", () => {
     it("goes where the dock names, the first section for no fragment", async () => {
         page = await open();
         page.answered();
-        const entries = window.history.length;
+        const entries = page.history.length;
         page.route("#budget");
-        expect(window.location.hash).toBe("#budget");
+        expect(page.location.hash).toBe("#budget");
         expect(text("#view h1")[0]).toContain("Budget");
         page.route("#how/bonds");
-        expect(window.location.hash).toBe("#how/bonds");
+        expect(page.location.hash).toBe("#how/bonds");
         expect(document.getElementById("how-bonds")).not.toBeNull();
         page.route("");
-        expect(window.location.hash).toBe("");
+        expect(page.location.hash).toBe("");
         expect(document.querySelector("table.markets")).not.toBeNull();
-        expect(window.history.length).toBe(entries);
+        expect(page.history.length).toBe(entries);
     });
 });
 
