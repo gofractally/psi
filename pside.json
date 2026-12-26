@@ -1,0 +1,95 @@
+{
+  "name": "psi",
+  "format": "units-v1",
+  "entry": "ui/main.ts",
+  "units": [
+    {
+      "name": "psi-core",
+      "root": "rust/psi-core",
+      "role": "library",
+      "dependencies": [
+        "psio",
+        "psibase",
+        "serde",
+        "psibase_user_workspace_hack"
+      ]
+    },
+    {
+      "name": "psi",
+      "root": "rust/psi",
+      "role": "service",
+      "dependencies": [
+        "psi-core",
+        "psio",
+        "psibase",
+        "psibase_service",
+        "psibase_macros",
+        "async_graphql",
+        "serde",
+        "psibase_user_workspace_hack"
+      ]
+    },
+    {
+      "name": "tokens-terms",
+      "root": "rust/tokens-terms",
+      "role": "library",
+      "dependencies": [
+        "psibase",
+        "psibase_user_workspace_hack"
+      ]
+    },
+    {
+      "name": "r-psi",
+      "root": "rust/r-psi",
+      "role": "query",
+      "dependencies": [
+        "psi",
+        "psi-core",
+        "tokens-terms",
+        "psio",
+        "psibase",
+        "psibase_service",
+        "serde",
+        "serde_json",
+        "psibase_user_workspace_hack"
+      ]
+    },
+    {
+      "name": "psi-client-api",
+      "root": "rust/psi-client-api",
+      "role": "library",
+      "dependencies": [
+        "psio",
+        "psibase_client_plugin"
+      ]
+    },
+    {
+      "name": "psi-client-plugin",
+      "root": "rust/psi-client-plugin",
+      "role": "plugin",
+      "dependencies": [
+        "psio",
+        "psibase",
+        "psibase_client_plugin",
+        "psi-client-api",
+        "psi-core",
+        "event_wire",
+        "tokens_client_api",
+        "serde",
+        "serde_json"
+      ]
+    },
+    {
+      "name": "psi-cli-view",
+      "root": "rust/psi-cli-view",
+      "role": "cli",
+      "dependencies": [
+        "psio",
+        "psibase_client_plugin",
+        "psi-client-api",
+        "ratatui"
+      ]
+    }
+  ],
+  "web": {}
+}
