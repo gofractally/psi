@@ -68,3 +68,11 @@ Run `tools/prepare-ui.mjs` without `--check` to regenerate the web bindings and 
 PowerPlay is a [separate project](https://github.com/gofractally/powerplay). It pays from its own funded balance. Installing Psi alone does not create a reward pool.
 
 Derived from [Psibase](https://github.com/gofractally/psibase/tree/dcea9c728f779e3fd1c2b515b4c639d3470f5dba/packages/user/Psi). See [LICENSE](LICENSE).
+
+## Psibase workspace
+
+This repository also supplies `packages/user/Psi` in Psibase. That package pins this checkout at `app/` and links the original workspace paths to their sources here. Commit app changes here first, then advance the Psibase pin.
+
+[Workspace documentation](platform/README.md) uses paths relative to the Psibase package. Run workspace builds there with its Cargo, Yarn and PSIO dependencies. For the UI, prepare the page queries as part of the workspace build and run `yarn build` and `yarn test` in `packages/user/Psi/ui`. Files under `platform/` cover workspace adapters, tests and assets. TypeScript files specific to that environment use `.ts.in` or `.tsx.in` so PsiDE checks the standalone project separately. The workspace links expose their original TypeScript extensions.
+
+The ledger, client logic, views and query sources are shared. The workspace uses PSIO macros for terminal and wallet queries and reads the terms directly from disk. PsiDE carries prepared Rust modules and embedded terms for the isolated compiler. Update both forms when changing queries or terms. The platform tests include the native client fixtures and the browser walk.
