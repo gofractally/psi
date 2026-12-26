@@ -2,6 +2,12 @@
 
 [Psi](https://github.com/gofractally/psi) is a standalone PsiSDK project for the network token issuer. It includes the contract, query service, Home app, Wallet integration and terminal view. Build it from this repository with the matching PsiDE SDK. The build needs no Psibase checkout, running chain or package manager.
 
+## Run this checkout’s tests
+
+In a version of PsiDE with the **Tests** view, choose **Open from GitHub** and enter **gofractally/psi**. On Mac, choose **Clone with Git**. From the editor, open **Tests**, select this checkout under **Workspace** and choose **Run all**. Choose **Discover** to run an individual suite or case. PsiDE reads [the test manifest](tests/pside.json) and the tests from this checkout. No example bundle or deployment is required.
+
+The 74 cases exercise the UI with a simulated plugin. The sandbox records focus requests when WebKit prevents the frame from receiving focus.
+
 ## Build in PsiDE
 
 1. Choose **Open from GitHub**, enter `gofractally/psi` and choose `main`. You can also open a local clone.

@@ -75,6 +75,12 @@ export async function once(browser: boolean) {
         const checks = [];
         for (const test of tests) {
             if (test.dom && !browser) continue;
+            const host = globalThis as typeof globalThis & { __psideDiscover?: boolean; __psideFilter?: string[][] };
+            if (host.__psideFilter && !host.__psideFilter.some(([s,c])=>s===name && c===test.name)) continue;
+            if (host.__psideDiscover) {
+                checks.push({ name:test.name, assertions:0, error:"" });
+                continue;
+            }
             const count = assertions;
             const failures = [];
             try {
@@ -90,7 +96,7 @@ export async function once(browser: boolean) {
         }
         results.push({
             name, checks, assertions: assertions - before, skipped: tests.length - checks.length,
-            passed: checks.filter((t) => !t.error).length, total: checks.length, ms: performance.now() - began,
+            passed: (globalThis as any).__psideDiscover ? 0 : checks.filter((t) => !t.error).length, total: checks.length, ms: performance.now() - began,
         });
     }
     const total = results.reduce((n, x) => n + x.total, 0);

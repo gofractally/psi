@@ -17,7 +17,31 @@ const body = typeof document === "undefined" ? null : document.body.cloneNode(tr
 body?.querySelectorAll("script").forEach((script) => script.remove());
 const BODY = body?.innerHTML ?? "";
 
-const settled = () => new Promise((done) => setTimeout(done, 0));
+const settled = () => new Promise<void>((done) => {
+    const pair = new MessageChannel();
+    pair.port1.onmessage = () => { pair.port1.close(); pair.port2.close(); done(); };
+    pair.port2.postMessage(null);
+});
+
+// WebKit denies native focus in opaque sandbox frames. Probe the real
+// behavior first. Only there, record focus requests on connected controls
+// so replacement and restoration of focus are still exercised.
+if (typeof document !== "undefined" && window.parent !== window) {
+    const probe = document.body.appendChild(document.createElement("input"));
+    probe.focus();
+    if (document.activeElement !== probe) {
+        let focused: HTMLElement | undefined;
+        const focus = HTMLElement.prototype.focus;
+        HTMLElement.prototype.focus = function (options) {
+            focus.call(this, options);
+            if (this.isConnected && !this.matches(":disabled")) focused = this;
+        };
+        Object.defineProperty(document, "activeElement", {
+            configurable: true, get: () => focused?.isConnected ? focused : document.body
+        });
+    }
+    probe.remove();
+}
 
 /** The page, opened at `place` by `user` at the time 12,350, with the plugin played. */
 const open = async (place = "", user = "alice") => {
