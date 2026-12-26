@@ -23,6 +23,19 @@ NODE="$R/runtime/node"
 "$NODE" "$SDK/pside.mjs" verify ../psi-release --report json
 ```
 
+## Run the UI tests without a node
+
+Use the same environment variables as above. The first command runs the 29 cases that require no DOM. The second creates a single offline HTML file with the six original UI suites and all 74 cases. Open the file in a browser, then choose **Run again** to repeat the measurements. The output path must be new.
+
+```sh
+"$NODE" tools/test-web.mjs "$SDK"
+"$NODE" tools/test-web.mjs "$SDK" --html ../psi-tests.html --warmup 1 --repeat 5
+```
+
+The test bundle uses the SDK’s TypeScript compiler, local data fixtures and a small assertion runner. It includes the application modules under test and a simulated plugin. It neither connects to a network nor sends transactions. Browser tests cover amounts, live queries, the model, charts, Markdown and the page. The chart position fixture fixes the tooltip height at zero to match the original simulated DOM.
+
+Time the compiler separately from execution. The page lists per-suite runtimes and assertion counts for each repetition. Compare runs on the same hardware and browser, using the same test names and inputs. The original Rust integration tests, real Wallet transactions and full-node workflows require a separate environment. These suites are independent of PsiDE’s selector-based **Test UI** button.
+
 ## Prepare a development network package
 
 ```sh
@@ -49,4 +62,3 @@ Run `tools/prepare-ui.mjs` without `--check` to regenerate the web bindings and 
 PowerPlay is a [separate project](https://github.com/gofractally/powerplay). It pays from its own funded balance. Installing Psi alone does not create a reward pool.
 
 Derived from [Psibase](https://github.com/gofractally/psibase/tree/dcea9c728f779e3fd1c2b515b4c639d3470f5dba/packages/user/Psi). See [LICENSE](LICENSE).
-

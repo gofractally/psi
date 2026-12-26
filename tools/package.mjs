@@ -63,6 +63,7 @@ for (const path of [...releaseFiles.keys()].sort()) {
   add("site/psi/" + name + (useBrotli ? ".br" : ""), useBrotli ? compressed : bytes);
 }
 const { name, summary: line, category } = text("profile.json");
+assert(line && Buffer.byteLength(line) <= 100, "App Store summary must fit in 100 UTF-8 bytes");
 const listing = JSON.stringify([{
   sender: "psi", service: "appstore", method: "listifready", rawData: null,
   data: { folder: "/site", name, line, category },
@@ -71,4 +72,3 @@ for (const script of ["postinstall", "postboot"]) add("script/" + script + ".jso
 const bytes = await pkg.generateAsync({ type: "nodebuffer", compression: "DEFLATE", compressionOptions: { level: 9 } });
 await writeFile(output, bytes, { flag: "wx" });
 console.log(report.summary, "\n" + createHash("sha256").update(bytes).digest("hex"), output);
-

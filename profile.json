@@ -1,6 +1,6 @@
 {
   "name": "psi",
-  "summary": "View PSI supply, follow bond auctions, check the network budget and manage your balances with the issuer.",
+  "summary": "Track PSI supply, bond auctions and the network budget. Manage balances held by the issuer.",
   "category": "money",
   "links": {
     "source": "https://github.com/gofractally/psi"
