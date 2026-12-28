@@ -13,7 +13,11 @@
     },
     "rust/psi/src/tests.rs": {
       "source": "packages/user/Psi/service/src/tests.rs",
-      "sha256": "57ec42963969c6d5801d782091416bf680dd101ba286e7aaea1ccf9ec6b6e08a"
+      "sha256": "9d426352f95f70734ffc5001000a906afd725376488de6cf73ba6dfd925ed853",
+      "upstreamSha256": "57ec42963969c6d5801d782091416bf680dd101ba286e7aaea1ccf9ec6b6e08a",
+      "adaptations": [
+        "Use the standalone profile and Markdown listing. Inspect built site files in the SDK fixture and check Files and App Store over HTTP and GraphQL in psitest."
+      ]
     },
     "rust/tokens-terms/src/lib.rs": {
       "source": "packages/user/Tokens/terms/src/lib.rs",

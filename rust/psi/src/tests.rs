@@ -1908,6 +1908,7 @@ fn the_terms_pages_say_what_psi_says_of_psi_and_of_a_bond(
 /// store's and the relay's sources into what this package is built from.
 /// So the action is named and its arguments packed here: the record of its
 /// four texts, as packages/user/AppStore/service declares them.)
+#[cfg(not(pside_test))]
 fn list_if_ready(
     chain: &Chain,
     folder: &str,
@@ -1957,79 +1958,89 @@ fn list_if_ready(
 fn the_package_brings_its_site_and_lists_itself_in_the_store(
     chain: psibase::Chain,
 ) -> Result<(), psibase::Error> {
-    for (file, kind) in [
-        ("/", "text/html"),
-        ("/index.html", "text/html"),
-        ("/client/client-plugin.wasm", "application/wasm"),
-        ("/cli/cli.wasm", "application/wasm"),
-        ("/profile.json", "application/json"),
-        ("/appstore/listing.md", "text/markdown"),
-        ("/appstore/img/icon.svg", "image/svg+xml"),
-    ] {
-        // Files keeps them compressed, so they are asked for as a browser asks.
-        let reply = chain.http(&HttpRequest {
-            host: "psi.psibase.io".into(),
-            method: "GET".into(),
-            target: file.into(),
-            contentType: "".into(),
-            body: Vec::new().into(),
-            headers: vec![HttpHeader::new(
-                "Accept-Encoding",
-                "gzip, deflate, br, zstd",
-            )],
-        })?;
-        assert_eq!(reply.status, 200, "{file}");
-        assert_eq!(reply.contentType, kind, "{file}");
-    }
-    // A path that is no file of the site, and is not the service's own.
-    assert_eq!(chain.get(PSI, "/client/other.wasm")?.status, 404);
-    // The queries and the terms pages are still the query service's own.
-    assert_eq!(chain.get(PSI, "/pql-schema")?.status, 200);
-
-    // THE STORE. The package's scripts send `appstore.listIfReady` as psi,
-    // with the words of the listing's own profile.json. A chain made for a
-    // test installs the package after its boot and stores the site after
-    // the postinstall, so nothing is listed here yet; the same action sent
-    // now is what the install script sends where the site is there first.
-    let profile: Value = serde_json::from_str(include_str!("../../listing/profile.json")).unwrap();
+    let profile: Value = serde_json::from_str(include_str!("../../../profile.json")).unwrap();
     let (name, line, category) = (
         profile["name"].as_str().unwrap(),
         profile["summary"].as_str().unwrap(),
         profile["category"].as_str().unwrap(),
     );
-    let script = format!(
-        r#"{{ sender = "psi", service = "appstore", method = "listIfReady", data = {{ folder = "/site", name = "{name}", line = "{line}", category = "{category}" }} }}"#
-    );
-    assert_eq!(
-        include_str!("../Cargo.toml").matches(&script).count(),
-        2,
-        "the postinstall and the postboot say the words of listing/profile.json: {script}"
-    );
-    let ask = r#"{ app(account: "psi") { card { account name line category icon } about } }"#;
-    let before: Value = chain.graphql(account!("appstore"), ask).unwrap();
-    assert_eq!(before["data"]["app"], Value::Null, "{before}");
-    assert_eq!(list_if_ready(&chain, "/site", name, line, category), None);
-    // (Words the store could never list are refused, so the action above
-    // was read as the store reads it.)
-    assert!(
-        list_if_ready(&chain, "/site", name, line, "no such category")
-            .is_some_and(|why| why.contains("not a category of the store"))
-    );
-    let listed: Value = chain.graphql(account!("appstore"), ask).unwrap();
-    let app = &listed["data"]["app"];
-    assert_eq!(
-        app["card"],
-        json!({ "account": "psi", "name": name, "line": line, "category": category, "icon": true }),
-        "{listed}"
-    );
-    // The store reads its words from the site's own listing.
-    assert!(
-        app["about"]
-            .as_str()
-            .unwrap()
-            .contains("its issuer's own app"),
-        "{listed}"
-    );
+    let about = include_str!("../../../appstore/listing.md");
+    assert_eq!(name, "psi");
+    assert!(!line.is_empty() && line.len() <= 100);
+    assert_eq!(category, "money");
+    assert!(about.contains("bond auction"));
+
+    // The embedded chain runs the two services. Inspect the actual release
+    // mounted by the runner here. The native fixture also installs Files
+    // and App Store and exercises both HTTP and listing actions below.
+    #[cfg(pside_test)]
+    {
+        let manifest: Value = serde_json::from_str(include_str!("../../../psibase.json")).unwrap();
+        assert_eq!(manifest["account"], "psi");
+        assert_eq!(manifest["code"], json!({"server/psi.wasm":"", "server/psi-query.wasm":"+1"}));
+        assert!(include_str!("../../../site/index.html").contains("app.js"));
+        assert!(!include_bytes!("../../../site/app.js").is_empty());
+        assert!(include_str!("../../../appstore/img/icon.svg").contains("<svg"));
+        for module in [
+            include_bytes!("../../../client/client-plugin.wasm").as_slice(),
+            include_bytes!("../../../cli/cli.wasm").as_slice(),
+        ] {
+            assert!(module.starts_with(b"\0asm"));
+        }
+        assert_eq!(chain.get(PSI, "/pql-schema")?.status, 200);
+    }
+    #[cfg(not(pside_test))]
+    {
+        for (file, kind) in [
+            ("/", "text/html"),
+            ("/index.html", "text/html"),
+            ("/client/client-plugin.wasm", "application/wasm"),
+            ("/cli/cli.wasm", "application/wasm"),
+            ("/profile.json", "application/json"),
+            ("/appstore/listing.md", "text/markdown"),
+            ("/appstore/img/icon.svg", "image/svg+xml"),
+        ] {
+            // Files keeps them compressed, so they are asked for as a browser asks.
+            let reply = chain.http(&HttpRequest {
+                host: "psi.psibase.io".into(),
+                method: "GET".into(),
+                target: file.into(),
+                contentType: "".into(),
+                body: Vec::new().into(),
+                headers: vec![HttpHeader::new(
+                    "Accept-Encoding",
+                    "gzip, deflate, br, zstd",
+                )],
+            })?;
+            assert_eq!(reply.status, 200, "{file}");
+            assert_eq!(reply.contentType, kind, "{file}");
+        }
+        // A path that is no file of the site, and is not the service's own.
+        assert_eq!(chain.get(PSI, "/client/other.wasm")?.status, 404);
+        // The queries and the terms pages are still the query service's own.
+        assert_eq!(chain.get(PSI, "/pql-schema")?.status, 200);
+
+        // The package sends listIfReady before its site is installed
+        // in psitest. Repeat that action once Files has finished.
+        let ask = r#"{ app(account: "psi") { card { account name line category icon } about } }"#;
+        let before: Value = chain.graphql(account!("appstore"), ask).unwrap();
+        assert_eq!(before["data"]["app"], Value::Null, "{before}");
+        assert_eq!(list_if_ready(&chain, "/site", name, line, category), None);
+        // (Words the store could never list are refused, so the action above
+        // was read as the store reads it.)
+        assert!(
+            list_if_ready(&chain, "/site", name, line, "no such category")
+                .is_some_and(|why| why.contains("not a category of the store"))
+        );
+        let listed: Value = chain.graphql(account!("appstore"), ask).unwrap();
+        let app = &listed["data"]["app"];
+        assert_eq!(
+            app["card"],
+            json!({ "account": "psi", "name": name, "line": line, "category": category, "icon": true }),
+            "{listed}"
+        );
+        assert_eq!(app["about"].as_str().unwrap().trim(), about.trim());
+    }
     Ok(())
 }
 

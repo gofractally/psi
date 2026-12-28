@@ -12,6 +12,7 @@ type Run = Awaited<ReturnType<typeof once>>;
 type Settings = { repeat: number; warmup: number };
 const browser = typeof document !== "undefined";
 const host = globalThis as typeof globalThis & {
+    __psideArtifacts?: Record<string, Uint8Array>;
     __psideTests?: unknown;
     __psideTestSettings?: Settings;
 };
@@ -101,4 +102,12 @@ if (browser) {
     document.head.append(style);
 }
 const settings = host.__psideTestSettings ?? {repeat:1, warmup:0};
+// Older editors ignored new suite fields. Refuse to report a UI-only pass
+// when this project is opened in one of those runners.
+if (host.__psideArtifacts) {
+    for (const crate of ["psi-core", "psi"]) {
+        if (!host.__psideArtifacts["rust-tests/" + crate + ".wasm.json"])
+            throw Error("Update PsiSDK to run the Rust service tests with this project.");
+    }
+}
 await run(settings);
