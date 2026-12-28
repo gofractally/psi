@@ -4,7 +4,7 @@
 
 ## Run this checkout’s tests
 
-In a version of PsiDE with the **Tests** view, choose **Open from GitHub** and enter **gofractally/psi**. On Mac, choose **Clone with Git**. From the editor, open **Tests**, select this checkout under **Workspace** and choose **Run all**. Choose **Discover** to run an individual suite or case. PsiDE reads [the test manifest](tests/pside.json) and the tests from this checkout. No example bundle or deployment is required.
+Open the `gofractally/psi` checkout in PsiDE and choose **Tests** → **Run all**. From the same folder, run `psidk test .` or list cases with `psidk test . --list`. Both runners use [tests/suite.json](tests/suite.json) and the sources in this checkout. No deployment is required.
 
 The 74 cases exercise the UI with a simulated plugin. The sandbox records focus requests when WebKit prevents the frame from receiving focus.
 
@@ -18,20 +18,18 @@ The issuer uses the reserved network account `@psi`. Genesis already owns this a
 
 ## Build from the command line
 
-Set `APP` to the absolute path of your matching PsiDE.app. From a clean clone, use new output paths outside the working tree.
+Install the [PsiSDK](https://github.com/gofractally/psisdk) matching [pside.lock](pside.lock) and put `psidk` on your PATH. From this directory, choose a fresh output path outside the checkout.
 
 ```sh
-R="$APP/Contents/Resources"
-SDK="$R/lib/PsiDE"
-NODE="$R/runtime/node"
-"$NODE" tools/prepare-ui.mjs "$SDK" --check
-"$NODE" "$SDK/pside.mjs" build . --clean --out ../psi-release
-"$NODE" "$SDK/pside.mjs" verify ../psi-release --report json
+psidk deps check .
+psidk test .
+psidk build . --profile release --out ../psi-release
+psidk verify ../psi-release --report json
 ```
 
 ## Run the UI tests without a node
 
-Use the same environment variables as above. The first command runs the 29 cases that require no DOM. The second creates a single offline HTML file with the six original UI suites and all 74 cases. Open the file in a browser, then choose **Run again** to repeat the measurements. The output path must be new.
+For the optional offline helpers, set `NODE` to your Node 22 executable and `SDK` to the matching SDK’s `ide/` directory. The first command runs the 29 cases that require no DOM. The second creates a single offline HTML file with the six original UI suites and all 74 cases. Open the file in a browser, then choose **Run again** to repeat the measurements. The output path must be new.
 
 ```sh
 "$NODE" tools/test-web.mjs "$SDK"

@@ -1,0 +1,20 @@
+[package]
+name = "r-psi"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+psi = { path = "../psi" }
+psi-core = { path = "../psi-core" }
+tokens-terms = { path = "../tokens-terms" }
+psio = "*"
+psibase = "*"
+psibase_service = "*"
+serde = "*"
+serde_json = "*"
+psibase_user_workspace_hack = "*"

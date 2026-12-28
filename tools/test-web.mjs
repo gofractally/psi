@@ -27,7 +27,7 @@ for (const dir of ["tests", "ui"]) {
 const page = await readFile(new URL("site/index.html", root), "utf8");
 if (!page.includes('src="/ui/main.ts"')) throw Error("Expected the Psi UI entry in site/index.html");
 project.set("index.html", Buffer.from(page.replace('src="/ui/main.ts"', 'src="/tests/web.ts"')));
-project.set("pside.json", Buffer.from(JSON.stringify({ name: "Psi UI tests", entry: "tests/web.ts" })));
+project.set("app.toml", Buffer.from('account = "psi"\n[pages]\nentry = "tests/web.ts"\n'));
 project.set("release/psibase.json", Buffer.from('{"account":"psi"}'));
 
 const started = performance.now();
