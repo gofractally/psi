@@ -100,17 +100,37 @@ fn check_size(state: &Chain) -> R<()> {
     Ok(())
 }
 
-// Verify each proof in the same isolated execution as the transaction.
-// This also keeps sender and proof checks identical on both test paths.
-fn checker_row(state: &Chain) -> R<psibase::CodeRow> {
-    let name = account!("tickets+255");
-    let bytes = state.rows.get(&(2, psio::to_key(&psibase::code_key(name))))
+// The fixture installs its verifiers through SetCode, including isVerify.
+fn checker_row(state: &Chain, name: Account) -> R<psibase::CodeRow> {
+    let bytes = state
+        .rows
+        .get(&(2, psio::to_key(&psibase::code_key(name))))
         .ok_or("Missing validator code row")?;
     let row: psibase::CodeRow = psio::from_pssz(bytes).map_err(err)?;
-    if row.codeNum != name || row.vmType != 0 || row.codeHash == [0; 32] {
+    if row.codeNum != name
+        || row.vmType != 0
+        || row.flags & psibase::CodeRow::IS_VERIFY == 0
+        || row.codeHash == [0; 32]
+    {
         return Err("Invalid validator code row".into());
     }
     Ok(row)
+}
+
+// Use the pair in force at the referenced head, just like Chain::signing_head.
+// A missing claim gas row means the chain has never overridden the default.
+fn claim_gas_pair(state: &Chain, head: &psibase::BlockInfo) -> R<psibase::claim_gas::Pair> {
+    let row = state
+        .rows
+        .get(&(2, psio::to_key(&psibase::claim_gas_key())))
+        .map(|bytes| psio::from_pssz::<psibase::ClaimGasRow>(bytes))
+        .transpose()
+        .map_err(err)?
+        .unwrap_or_default();
+    Ok(psibase::claim_gas::in_force(
+        &row.record(),
+        Some(head.header.blockNum),
+    ))
 }
 
 fn transaction(
@@ -128,7 +148,7 @@ fn transaction(
         return Err("Transaction does not name the local head".into());
     }
     psibase::claim_gas::run_limit(
-        psibase::claim_gas::DEFAULT_PAIR,
+        claim_gas_pair(state, head)?,
         tx.tapos.claimBudget,
         proofs.len(),
     )
@@ -138,14 +158,8 @@ fn transaction(
     let signed = psibase::signed_hash(&head.blockId, &digest);
     let mut actions = Vec::with_capacity(proofs.len() + 1);
     for (claim, proof) in tx.claims.iter().zip(proofs) {
-        if psibase::claimed_code_id(claim) != psibase::code_id(&checker_row(state)?.codeHash) {
-            return Err("Unrecognized proof verifier".into());
-        }
-        let mut verify = psibase::make_verify(&signed, claim, proof);
-        // Route the confirmed code ID to the matching local module. Preserve
-        // the original claim in the proof arguments and the transaction.
-        verify.service = account!("tickets+255");
-        actions.push(verify);
+        // Keep the by-hash action unchanged until the verifier is dispatched.
+        actions.push(psibase::make_verify(&signed, claim, proof));
     }
     let body = ProcessTransactionArgs {
         transaction: psio::pssz::Nested::new(tx).map_err(err)?,
