@@ -11,7 +11,7 @@
     "tools/simulator/src/lib.rs": "83a7c7713fcd2047dd2427c4ed4899d36286feb1337a4c7e7c9f9dbe240d5a95",
     "tools/simulator/src/meter.rs": "6b3482bf1197c2c1d37f813b14552d40083dbbdd8540f472f8864b9eba423ec9",
     "tools/simulator/src/query.rs": "2e8b8bab7524e4ee459e52ea1fa63df3a58d85b206a279e82e467520f30de0f3",
-    "tools/simulator/src/vm.rs": "a7a30cd9ff8dd3857890ddd390b1a5da62900f21255984c5cde959eaad40db5f",
+    "tools/simulator/src/vm.rs": "d3837f6f50fbe9e66af0404ba6605fb15472bc6681a37da98e4025a4f5d4d685",
     "tools/simulator/test-host/Cargo.toml": "0e5c533d4e3b72173ac27ffc3bb8e4b5cab96aa3021466ecb5a5ae3a28808dab",
     "tools/simulator/test-host/lib.rs": "94193508046e1aa9cae25b9f93fd4aa42eaf4ea68e4abf5d711f9d5462efda28",
     "tools/simulator/test-host/tester.mjs": "7679f705232c917f33490c56c7de9200c9d36ba091cb6d9f3b6ee108ab481ef6",
