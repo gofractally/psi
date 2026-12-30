@@ -15,6 +15,6 @@ psibase_client_plugin = "*"
 psi-client-api = { path = "../psi-client-api" }
 psi-core = { path = "../psi-core" }
 event_wire = "*"
-tokens_client_api = "*"
+tokens-client-api = { path = "../../libraries/tokens-client-api" }
 serde = "*"
 serde_json = "*"

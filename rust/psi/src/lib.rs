@@ -363,7 +363,7 @@ pub mod service {
         MIN_PERIOD, TERMS,
     };
     use psibase::services::token_types::{Precision, Quantity, TokenName};
-    use psibase::services::tokens::{
+    use tokens_service::{
         Address, Kind, Proxies, Terms, TokenSettings, TransferFlags, Wrapper as Tokens,
         RECEIVE_LANDS, STATE_ACCEPT,
     };

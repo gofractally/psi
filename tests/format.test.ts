@@ -52,7 +52,7 @@ describe("figures", () => {
         expect(typedAmount(".5", 4)).toBe(5000n);
         expect(typedAmount("5.", 4)).toBe(50000n);
         // Nothing, no digit, a second point, more places than the token has, a sign, nothing at all, too much.
-        for (const no of ["", ".", "1.2.3", "0.00001", "-5", "5e3", "1,000", "0", "0.0000", "99999999999999999999"]) expect(typedAmount(no, 4), no).toBeNull();
+        for (const no of ["", ".", "1.2.3", "0.00001", "-5", "5e3", "1,000", "0", "0.0000", "99999999999999999999"]) expect(typedAmount(no, 4)).toBeNull();
         expect(typedAmount("1844674407370955.1615", 4)).toBe(18446744073709551615n);
         expect(typedAmount("1844674407370955.1616", 4)).toBeNull();
     });

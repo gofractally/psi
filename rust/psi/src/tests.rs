@@ -12,7 +12,7 @@ use crate::Wrapper;
 use psi_core::ui::PsiUi;
 use psi_core::{Calendar, DAY_POOL, HELD, PERIOD, TERMS, UNIT};
 use psibase::services::token_types::{Precision, TokenName};
-use psibase::services::tokens::{self, Address, Proxies, Terms, TokenSettings, TransferFlags};
+use tokens_service::{self as tokens, Address, Proxies, Terms, TokenSettings, TransferFlags};
 use psibase::*;
 use serde_json::{json, Value};
 

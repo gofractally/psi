@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "interfaces": {
+    "http": {
+      "sha256": "723d68f8dd72d9331cc75446bc291b287dba4cdcc8c61985cf28db2d9aae7a06",
+      "methods": [
+        "rootHost"
+      ]
+    },
+    "sites": {
+      "sha256": "9653b7b29b55ce46c23f93a421f2f0219a124977a47f0cd404eb3eef0b4c716f",
+      "methods": [
+        "getData",
+        "getProps"
+      ]
+    },
+    "tokens": {
+      "sha256": "fb996642dba075963a93d5dcb163d2ec78a0014e147ed43aa16230f2f0c8ce29",
+      "methods": [
+        "accept",
+        "canReceive",
+        "createNamed",
+        "getBalance",
+        "getName",
+        "getNamed",
+        "getToken",
+        "setOffer",
+        "setState",
+        "transfer"
+      ]
+    }
+  },
+  "libraries": {},
+  "packages": {
+    "deps/http": {
+      "publisher": "http",
+      "handle": "bafybeihgagwbnpuhu7hwm2u76q7jlhekfbsvuqbd2wreuflxn4vjton5jm",
+      "revision": "cd70bc1b53f18698d7d786fffcf5058c7f6a9f29",
+      "locations": [
+        "https://github.com/gofractally/psinet/tree/cd70bc1b53f18698d7d786fffcf5058c7f6a9f29/deps/http"
+      ]
+    },
+    "deps/sites": {
+      "publisher": "sites",
+      "handle": "bafybeih67fespmlza6ateqxokifevngpe752z4xahrqjkykwi7fvp7wkxi",
+      "revision": "cd70bc1b53f18698d7d786fffcf5058c7f6a9f29",
+      "locations": [
+        "https://github.com/gofractally/psinet/tree/cd70bc1b53f18698d7d786fffcf5058c7f6a9f29/deps/sites"
+      ]
+    },
+    "deps/tokens": {
+      "publisher": "tokens",
+      "handle": "bafybeifcv76olbrzhk2vht4fj5ot6batlw7oqm6g4yydkaov6aezknc6ya",
+      "revision": "401e79922857133051b60d50185b1a0b97a85da0",
+      "locations": [
+        "https://github.com/gofractally/tokens/tree/401e79922857133051b60d50185b1a0b97a85da0/deps/tokens"
+      ]
+    },
+    "inputs/test-chain-kit": {
+      "publisher": "pside",
+      "handle": "bafybeifywe7tsv2yucqdipegpgsmhyhe7347f3hwihahvj3tbqb2ygqz2y",
+      "revision": "5ce10cb081c4a3a43d96cb7d2e5fccd67d4070c5",
+      "locations": [
+        "https://github.com/gofractally/pside/tree/5ce10cb081c4a3a43d96cb7d2e5fccd67d4070c5/inputs/test-chain-kit"
+      ]
+    },
+    "inputs/test-host": {
+      "publisher": "psi",
+      "handle": "bafybeichh3ce3cxvsrbklow5pnbyz5xsxovehct7uf24fct3nnm7poozme",
+      "revision": "21055ee4ebaf911f280a81a224a67fe38af619cc",
+      "locations": [
+        "https://github.com/gofractally/psi/tree/21055ee4ebaf911f280a81a224a67fe38af619cc/inputs/test-host"
+      ]
+    },
+    "libraries/tokens-client-api": {
+      "publisher": "tokens",
+      "handle": "bafybeih7btptpruhwbbif3usfbntg7c6sc5z7wzp2u3u25r2ymlfyxcnju",
+      "revision": "401e79922857133051b60d50185b1a0b97a85da0",
+      "locations": [
+        "https://github.com/gofractally/tokens/tree/401e79922857133051b60d50185b1a0b97a85da0/libraries/tokens-client-api"
+      ]
+    },
+    "libraries/tokens-service": {
+      "publisher": "tokens",
+      "handle": "bafybeidatzxbxshnhj7stghrqq7v34z2abj4umeyhbykzjazv3hpi6ndpu",
+      "revision": "401e79922857133051b60d50185b1a0b97a85da0",
+      "locations": [
+        "https://github.com/gofractally/tokens/tree/401e79922857133051b60d50185b1a0b97a85da0/libraries/tokens-service"
+      ]
+    }
+  }
+}
