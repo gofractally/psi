@@ -6,7 +6,7 @@
 
 Open the `gofractally/psi` checkout in PsiDE and choose **Tests** → **Run all**. From the same folder, run `psidk test .` or list cases with `psidk test . --list`. Both runners use [tests/suite.json](tests/suite.json) and the sources in this checkout. No deployment is required.
 
-**Run all** runs 94 cases on a full checkout. Install the current [PsiSDK preview](https://github.com/gofractally/psisdk/releases/tag/v0.2.0-preview) with the units profile and a supported browser. The first run compiles the service, query, clients, chain and test modules from source. Discovery lists cases without doing a release build.
+**Run all** runs 94 cases on a full checkout. Install the current [PsiSDK preview](https://github.com/gofractally/psisdk/releases/tag/v0.3.0-preview) with the units profile and a supported browser. The first run compiles the service, query, clients, chain and test modules from source. Discovery lists cases without doing a release build.
 
 | Suite | Cases | What runs |
 | --- | ---: | --- |
