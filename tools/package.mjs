@@ -51,8 +51,11 @@ export async function verifyRelease(sdk, directory, account) {
     assert(WebAssembly.validate(wasm), path);
     const schema = json(path.replace(/\.wasm$/, ".schema.json"));
     assert.equal(schema.service, name);
-    const wrapper = json("interfaces/" + name + "/service.schema.json");
-    assert.deepEqual(wrapper, { flags: [], server: suffix ? null : account + "+1", schema });
+    const wrapper = { flags: [], server: suffix ? null : account + "+1", schema };
+    const receipt = json("interfaces/" + name + "/interface.json");
+    assert.equal(receipt.module, path);
+    assert.equal(receipt.wasm, sha(wasm));
+    assert.equal(receipt.schema, sha(JSON.stringify(wrapper) + "\n"));
     services.push({ name, wasm, wrapper });
   }
   return { files, get, json, services, report };

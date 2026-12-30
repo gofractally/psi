@@ -87,6 +87,14 @@
       "locations": [
         "https://github.com/gofractally/tokens/tree/401e79922857133051b60d50185b1a0b97a85da0/libraries/tokens-service"
       ]
+    },
+    "libraries/tokens-terms": {
+      "publisher": "tokens",
+      "handle": "bafybeies2pp2e5siw3z4kv3vfpaywanpls2skwcbxa4hnzss5z6vyyd76m",
+      "revision": "f8f6baa4d210166cbd7f3d4eaec5b2ffcef87fea",
+      "locations": [
+        "https://github.com/gofractally/tokens/tree/f8f6baa4d210166cbd7f3d4eaec5b2ffcef87fea/libraries/tokens-terms"
+      ]
     }
   }
 }

@@ -12,7 +12,7 @@ crate-type = ["cdylib", "rlib"]
 tokens-service = { path = "../../libraries/tokens-service", version = "=0.29.0" }
 psi = { path = "../psi" }
 psi-core = { path = "../psi-core" }
-tokens-terms = { path = "../tokens-terms" }
+tokens-terms = { path = "../../libraries/tokens-terms" }
 psio = "*"
 psibase = "*"
 psibase_service = "*"
