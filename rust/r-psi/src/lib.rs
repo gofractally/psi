@@ -245,7 +245,7 @@ mod service {
                 precision: c.precision,
                 btc_precision: match c.btc {
                     0 => 0,
-                    btc => psibase::services::tokens::Wrapper::call()
+                    btc => tokens_service::Wrapper::call()
                         .getToken(btc)
                         .map_or(0, |row| row.precision),
                 },
@@ -263,7 +263,7 @@ mod service {
         /// it changed: it is asked when a payment is about to be made and
         /// is kept by nobody.
         fn lands(&self, account: AccountNumber) -> bool {
-            use psibase::services::tokens::{Address, Wrapper as Tokens, RECEIVE_LANDS};
+            use tokens_service::{Address, Wrapper as Tokens, RECEIVE_LANDS};
             tables::ConfigTable::with_service(PSI)
                 .get_index_pk()
                 .get(&())
