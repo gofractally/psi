@@ -119,7 +119,6 @@ async fn through_wallet(
     let tx = host::open_transaction().await?;
     match wallet_plugin()
         .request_payment(
-            tx.handle(),
             token,
             written,
             from,
@@ -220,7 +219,6 @@ async fn paid_home(
     // (Yes: the wallet's transfer is in the transaction now. No: it is not.)
     if let Err(error) = wallet_plugin()
         .request_payment(
-            tx.handle(),
             token,
             written,
             held_at_psi(user),
@@ -431,7 +429,7 @@ impl ApiHandler for Psi {
         // wallet needs the person first, its failure is passed on as it is.
         let tx = host::open_transaction().await?;
         match wallet_plugin()
-            .accept_into(tx.handle(), token, "/".to_string())
+            .accept_into(token, "/".to_string())
             .await
         {
             Ok(said) if said == tokens::accepting::ADDED => {
