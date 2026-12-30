@@ -1,0 +1,20 @@
+[package]
+name = "pside-test-chain"
+version = "0.29.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = ["live"]
+live = []
+
+[dependencies]
+psibase = "*"
+psio = "*"
+serde = "*"
+serde_json = "*"
+wasmi = "*"
+miniz_oxide = "*"

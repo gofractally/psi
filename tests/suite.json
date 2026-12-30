@@ -1,9 +1,0 @@
-{
-  "entry": "tests/web.ts",
-  "html": "site/index.html",
-  "rustTests": {
-    "crates": ["psi-core", "psi"],
-    "packages": ["Tokens", "Psi"],
-    "startBlock": 0
-  }
-}

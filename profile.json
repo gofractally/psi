@@ -1,8 +1,0 @@
-{
-  "name": "psi",
-  "summary": "Track PSI supply, bond auctions and the network budget. Manage balances held by the issuer.",
-  "category": "money",
-  "links": {
-    "source": "https://github.com/gofractally/psi"
-  }
-}

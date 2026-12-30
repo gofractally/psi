@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "license": "MIT",
+  "psibase": "https://github.com/gofractally/psibase/tree/becb3265e6d1c9854b3ae8d80a005c6088356b3d",
+  "psio": "https://github.com/gofractally/psio/tree/c9504032f069cdb49c6d6b7f6cf6a7add4a0413d",
+  "sources": {
+    "LICENSE": "224f564f0a44de71008bf3445546c4df78766b703233700d70c3b3b8e817d209",
+    "tools/simulator/src/actions.rs": "3a4c4acf9e1c361de65072458001fd8c90cd9da51495f44298f0df7f3ca3ff85",
+    "tools/simulator/src/db.rs": "2948d537638a2e7d740e11471a4ab8aeae1f22f903ba2f343f21fa10d6d72bb0",
+    "tools/simulator/src/kit.rs": "7323327cefeabeaf6c7915a020d55cad9d55839a0f57e4ebd76dd61c1a843a9a",
+    "tools/simulator/src/lib.rs": "259570c0a8d59056e87214816839903d56780646930db9376091a0ad4f6f1062",
+    "tools/simulator/src/meter.rs": "6b3482bf1197c2c1d37f813b14552d40083dbbdd8540f472f8864b9eba423ec9",
+    "tools/simulator/src/query.rs": "2e8b8bab7524e4ee459e52ea1fa63df3a58d85b206a279e82e467520f30de0f3",
+    "tools/simulator/src/vm.rs": "fef375d7891bd7e86d6ce29af04c89cce34366fa2317b415a2ea89365480ccde",
+    "tools/simulator/test-host/Cargo.toml": "0e5c533d4e3b72173ac27ffc3bb8e4b5cab96aa3021466ecb5a5ae3a28808dab",
+    "tools/simulator/test-host/lib.rs": "94193508046e1aa9cae25b9f93fd4aa42eaf4ea68e4abf5d711f9d5462efda28",
+    "tools/simulator/test-host/tester.mjs": "7679f705232c917f33490c56c7de9200c9d36ba091cb6d9f3b6ee108ab481ef6",
+    "tools/simulator/test-host/tester.rs": "0ec4d6c137d4a658b354ef71db0f88e974c204aba8eda79f0ff3bf12ee7ab2ea"
+  }
+}
