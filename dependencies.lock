@@ -66,10 +66,10 @@
     },
     "inputs/test-host": {
       "publisher": "psi",
-      "handle": "bafybeih7ez2wduyos4klgq4tgvuj3wzzhkp7g25gmup5yo4arwovaulw6e",
-      "revision": "9a7a48de988717825108d05389cee369332254f5",
+      "handle": "bafybeiebridjphvgykkfkyvnuep3ar2r3d3d2zn3kkvdtwejryy2ftvoee",
+      "revision": "cf674fa444b3f0127aee15edb1056aec1b5fccf6",
       "locations": [
-        "https://github.com/gofractally/psi/tree/9a7a48de988717825108d05389cee369332254f5/inputs/test-host"
+        "https://github.com/gofractally/psi/tree/cf674fa444b3f0127aee15edb1056aec1b5fccf6/inputs/test-host"
       ]
     },
     "libraries/tokens-client-api": {
