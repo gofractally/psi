@@ -25,7 +25,9 @@ pub mod wallet;
 
 use api::ApiHandler;
 use picture::{Change, Part};
-use psibase_client_plugin::{self as pcp, envelope, host, kind, live::Live, Error, Remote, Result};
+use psibase_client_plugin::{
+    self as pcp, envelope, host, kind, live::Live, method, Error, MethodNumber, Remote, Result,
+};
 use tokens_client_api as tokens;
 
 struct Psi;
@@ -80,14 +82,14 @@ fn now() -> u32 {
 
 /// One action of the service, as one transaction. Its id. `change` shows
 /// at once as not yet confirmed; then as the chain says.
-async fn act(method: &str, data: Vec<u8>, change: Change) -> Result<String> {
+async fn act(method: MethodNumber, data: Vec<u8>, change: Change) -> Result<String> {
     let mut transaction = host::transaction();
     transaction.add(method, data);
     let change = picture::begin(change);
     match transaction.submit().await {
         Ok(applied) => {
             picture::confirm(change, applied.block.clone());
-            Ok(applied.id)
+            Ok(applied.id.map(psio::to_hex_lower).unwrap_or_default())
         }
         Err(error) => {
             picture::drop_change(change);
@@ -111,7 +113,7 @@ async fn through_wallet(
     from: tokens::Address,
     to: tokens::Address,
     memo: &str,
-    then: Option<(&str, Vec<u8>)>,
+    then: Option<(MethodNumber, Vec<u8>)>,
     change: Change,
 ) -> Result<String> {
     // (The wallet's plugin takes an amount as the token writes it: it says how.)
@@ -149,7 +151,7 @@ async fn through_wallet(
     match tx.submit().await {
         Ok(applied) => {
             picture::confirm(change, applied.block.clone());
-            Ok(applied.id)
+            Ok(applied.id.map(psio::to_hex_lower).unwrap_or_default())
         }
         Err(error) => {
             picture::drop_change(change);
@@ -202,7 +204,7 @@ async fn paid_home(
     user: &str,
     token: u32,
     amount: Option<u64>,
-    method: &str,
+    method: MethodNumber,
     data: Vec<u8>,
     change: Change,
 ) -> Result<String> {
@@ -236,7 +238,7 @@ async fn paid_home(
     match tx.submit().await {
         Ok(applied) => {
             picture::confirm(change, applied.block.clone());
-            Ok(applied.id)
+            Ok(applied.id.map(psio::to_hex_lower).unwrap_or_default())
         }
         Err(error) => {
             picture::drop_change(change);
@@ -287,7 +289,7 @@ impl ApiHandler for Psi {
             tokens::Address::default(),
             held_at_psi(&user),
             "bond pool",
-            Some(("bid", psio::to_pssz(&(term, amount)))),
+            Some((method!("bid"), psio::to_pssz(&(term, amount)))),
             change,
         )
         .await
@@ -298,7 +300,7 @@ impl ApiHandler for Psi {
         signed_in()?;
         // The service's `claim(closing, term)`.
         act(
-            "claim",
+            method!("claim"),
             psio::to_pssz(&(closing, term)),
             Change::BidGone { closing, term },
         )
@@ -320,7 +322,7 @@ impl ApiHandler for Psi {
             &user,
             token,
             bonds,
-            "redeem",
+            method!("redeem"),
             psio::to_pssz(&(closing, term)),
             Change::BidGone { closing, term },
         )
@@ -339,7 +341,7 @@ impl ApiHandler for Psi {
             &user,
             token,
             Some(amount),
-            "redeemBonds",
+            method!("redeemBonds"),
             psio::to_pssz(&(maturity, amount)),
             Change::Other,
         )
@@ -367,7 +369,7 @@ impl ApiHandler for Psi {
             tokens::Address::default(),
             held_at_psi(&user),
             "btc pool",
-            Some(("bidBtc", psio::to_pssz(&(amount,)))),
+            Some((method!("bidBtc"), psio::to_pssz(&(amount,)))),
             change,
         )
         .await
@@ -388,7 +390,7 @@ impl ApiHandler for Psi {
             &user,
             token,
             psi,
-            "claimDay",
+            method!("claimDay"),
             psio::to_pssz(&(day,)),
             Change::BtcBidGone { day },
         )
@@ -399,7 +401,7 @@ impl ApiHandler for Psi {
         own_view_only()?;
         signed_in()?;
         // The service's `payLine(id)`.
-        act("payLine", psio::to_pssz(&(id,)), Change::Other).await
+        act(method!("payLine"), psio::to_pssz(&(id,)), Change::Other).await
     }
 
     async fn take_out(&self, token: u32, amount: u64) -> Result<String> {
@@ -438,7 +440,7 @@ impl ApiHandler for Psi {
                     Ok(applied) => {
                         picture::accepted_by(&user);
                         picture::confirm(change, applied.block.clone());
-                        Ok(applied.id)
+                        Ok(applied.id.map(psio::to_hex_lower).unwrap_or_default())
                     }
                     Err(error) => {
                         picture::drop_change(change);
@@ -512,7 +514,7 @@ async fn evaluate(query: &[u8], reader: &picture::Reader) -> Result<Live> {
 }
 
 psibase_client_plugin::export! {
-    contract: 2,
+    contract: 4,
     interfaces: [api::api::Tag],
     tables: [],
     dispatch: |m: psibase_client_plugin::Incoming| async move {
