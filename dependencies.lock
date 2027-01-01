@@ -8,7 +8,7 @@
       ]
     },
     "sites": {
-      "sha256": "9653b7b29b55ce46c23f93a421f2f0219a124977a47f0cd404eb3eef0b4c716f",
+      "sha256": "6b170c013fbf5badf1af67e07ca2efed76f3d320b3307b90457aa5e18bb14ac3",
       "methods": [
         "getData",
         "getProps"
@@ -42,10 +42,10 @@
     },
     "deps/sites": {
       "publisher": "sites",
-      "handle": "bafybeih67fespmlza6ateqxokifevngpe752z4xahrqjkykwi7fvp7wkxi",
-      "revision": "cd70bc1b53f18698d7d786fffcf5058c7f6a9f29",
+      "handle": "bafybeibprryxizrxksihx27tdqkyskfofrke5gskwiw5zxgmketbef3yb4",
+      "revision": "c92d9b0436c5be99f5f6a235bcd8a24c18fd1e56",
       "locations": [
-        "https://github.com/gofractally/psinet/tree/cd70bc1b53f18698d7d786fffcf5058c7f6a9f29/deps/sites"
+        "https://github.com/gofractally/psinet/tree/c92d9b0436c5be99f5f6a235bcd8a24c18fd1e56/deps/sites"
       ]
     },
     "deps/tokens": {
